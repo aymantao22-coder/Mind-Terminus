@@ -13,23 +13,31 @@ button{background:#2563eb;color:white;font-weight:bold}
 </head>
 <body>
 <h2>MIND TERMINUS 🤖</h2>
-<input id="key" type="password" placeholder="Colle ta cle Gemini ici">
+<input id="key" type="password" placeholder="Colle ta cle Gemini ici (AIza...)">
 <div id="chat">Bonjour ! Pose-moi une question.</div>
 <input id="q" placeholder="Pose ta question...">
 <button onclick="send()">ENVOYER</button>
 <script>
 let rep={
 "qui est ton createur":"Mon createur est Ayman Tao, un eleve en Terminale au Burkina Faso.",
-"mind terminus":"MIND TERMINUS est un assistant IA cree par Ayman Tao.",
-"tu peux creer un site":"Oui, je peux t'aider a creer un site.",
-"c est gratuit":"Oui, MIND TERMINUS est gratuit."
+"qui est le createur de mind terminus":"Mon createur est Ayman Tao.",
+"mind terminus":"MIND TERMINUS est un assistant IA cree par Ayman Tao pour aider les eleves.",
+"tu peux creer un site":"Oui, je peux t'aider a creer un site web.",
+"quand as tu ete cree":"J'ai ete cree en 2026 par Ayman Tao.",
+"quel est ton but":"Mon but est d'aider les eleves a apprendre et a creer.",
+"que peux tu faire":"Je peux repondre a tes questions et t'aider pour tes devoirs.",
+"c est gratuit":"Oui, MIND TERMINUS est 100% gratuit.",
+"qui peut utiliser mind terminus":"Tout le monde, surtout les eleves du Burkina Faso et d'ailleurs.",
+"comment contacter ayman":"Tu peux contacter Ayman Tao sur WhatsApp ou sur GitHub."
 };
 function send(){
-let q=document.getElementById('q').value.toLowerCase().trim();
+let input=document.getElementById('q');
+let q=input.value.toLowerCase().trim();
 let chat=document.getElementById('chat');
-let r=rep[q] || "Je n'ai pas compris. Essaie : Qui est ton createur ou C est gratuit";
+if(!q) return;
+let r=rep[q] || "Je n'ai pas compris. Essaie : Qui est ton createur, C est gratuit, Que peux tu faire";
 chat.innerHTML += "<p><b>Toi:</b> "+q+"</p><p><b>MIND:</b> "+r+"</p>";
-document.getElementById('q').value="";
+input.value="";
 }
 </script>
 </body>
