@@ -31,10 +31,11 @@ let rep={
 "que peux tu faire":"Je peux repondre a vos questions et vous aider pour vos devoirs et vos projets.",
 "c est gratuit":"Oui, MIND TERMINUS est entierement gratuit.",
 "qui peut utiliser mind terminus":"Tout le monde peut l'utiliser, en particulier les eleves d'ENKO et d'ailleurs.",
-"comment contacter ayman":"Vous pouvez contacter Ayman Tao sur WhatsApp ou sur GitHub."
+"comment contacter ayman":"Vous pouvez contacter Ayman Tao sur WhatsApp ou sur GitHub.",
+"c'est qui ton createur":"Mon createur est Ayman Tao, eleve en FY a ENKO, fondateur du Studio Ambitieux. Il a cree ce site dans l'optique d'aider les eleves a apprendre, a comprendre et a reussir.",
+"c est qui ton createur":"Mon createur est Ayman Tao, eleve en FY a ENKO, fondateur du Studio Ambitieux. Il a cree ce site dans l'optique d'aider les eleves a apprendre, a comprendre et a reussir."
 };
 async function send(){
-let input=document.getElementById('q');
 let q=input.value.trim();
 let qlow=q.toLowerCase();
 let chat=document.getElementById('chat');
@@ -52,7 +53,7 @@ return;
 }
 chat.innerHTML += "<p id='load'><b>MIND:</b> Je reflechis...</p>";
 try{
-let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key="+key,{
+let res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key="+key,{
 method:"POST",
 headers:{"Content-Type":"application/json"},
 body:JSON.stringify({contents:[{parts:[{text:"Tu es MIND TERMINUS, cree par Ayman Tao, eleve en FY a ENKO, fondateur du Studio Ambitieux. Reponds en francais soutenu, simplement. Question: "+q}]}]})
