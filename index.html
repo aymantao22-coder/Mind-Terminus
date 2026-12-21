@@ -33,7 +33,6 @@ document.getElementById('key').value = localStorage.getItem('mindkey') || '';
 async function envoyer(){
 let key=document.getElementById('key').value.trim();
 let q=document.getElementById('q').value.trim();
-if(!key) return alert('Colle ta cle Gemini d’abord');
 let n = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g," ").replace(/[^a-z0-9 ]/g," ");
 let rep = null;
 if (n.includes("createur") || n.includes("auteur") || n.includes("fondateur") || n.includes("qui t a") || n.includes("qui a cree") || n.includes("qui a fait") || n.includes("qui est ton") || n.includes("ton createur")) { rep = "Ayman Tao. Ayman est un enfant beni, chanceux, d ou resulte la signification de son nom : celui qui est guide vers la droiture et la prosperite. Tao, quant a lui, evoque la voie, le chemin de la sagesse. C est un jeune ambitieux, anime par une vision noble : faciliter le travail de ses jeunes camarades et leur ouvrir la voie de la reussite."; }
