@@ -18,6 +18,9 @@ button{background:#2563eb;color:white;font-weight:bold}
 <input id="q" placeholder="Posez votre question...">
 <button onclick="send()">ENVOYER</button>
 <script>
+  let keyInput=document.getElementById('key');
+keyInput.value=localStorage.getItem('gemini_key')||'';
+keyInput.oninput=()=>{localStorage.setItem('gemini_key',keyInput.value);};
 let rep={
 "qui est ton createur":"Mon createur est Ayman Tao, eleve en FY a ENKO, fondateur du Studio Ambitieux. Il a cree ce site dans l'optique d'aider les eleves a apprendre, a comprendre et a reussir.",
 "qui est le createur de mind terminus":"Mon createur est Ayman Tao, eleve en FY a ENKO, fondateur du Studio Ambitieux.",
