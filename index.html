@@ -1,1 +1,60 @@
 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIND TERMINUS</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white}
+header{background:#1e293b;padding:15px;text-align:center}
+header h1{margin:0;font-size:24px;color:#38bdf8}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
+.box{padding:12px;max-width:800px;margin:auto}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;font-size:15px}
+button{width:100%;padding:14px;background:#38bdf8;border:none;border-radius:10px;font-weight:bold;font-size:16px}
+#chat{height:320px;overflow:auto;background:#1e293b;border-radius:12px;padding:12px;margin-top:10px}
+.msg{margin:8px 0;padding:10px;border-radius:10px;background:#334155;white-space:pre-wrap}
+.me{background:#0ea5e9}
+</style>
+</head>
+<body>
+<header><h1>🧠 MIND TERMINUS</h1><p>Repond a toutes les questions - Tous les niveaux</p></header>
+<div class="box">
+<input id="key" type="password" placeholder="Colle ta cle Gemini ici (AIza...HMfA)">
+<select id="niveau"><option>Primaire</option><option>College</option><option>Lycee</option><option>Universite</option></select>
+<select id="matiere"><option>Toutes matieres</option><option>Maths</option><option>Physique-Chimie</option><option>SVT</option><option>Francais</option><option>Anglais</option><option>Histoire-Geo</option><option>Philosophie</option></select>
+<div id="chat"><div class="msg">Bonjour ! Je suis MIND TERMINUS. Pose-moi n'importe quelle question.</div></div>
+<textarea id="q" rows="2" placeholder="Pose ta question ici..."></textarea>
+<button onclick="envoyer()">ENVOYER</button>
+<button onclick="quiz()" style="background:#22c55e;margin-top:8px">FAIRE UN QUIZ</button>
+</div>
+<script>
+async function envoyer(){
+let key=document.getElementById('key').value.trim();
+let q=document.getElementById('q').value.trim();
+if(!key) return alert('Colle ta cle Gemini d’abord');
+if(!q) return;
+let niv=document.getElementById('niveau').value;
+let mat=document.getElementById('matiere').value;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg me">'+q+'</div>';
+document.getElementById('q').value='';
+chat.innerHTML+='<div class="msg" id="load">MIND TERMINUS reflechit...</div>';
+try{
+let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Tu es MIND TERMINUS, prof simple et gentil. Niveau: '+niv+'. Matiere: '+mat+'. Explique simplement en francais. Question: '+q}]}]})});
+let d=await r.json();
+document.getElementById('load').remove();
+if(d.error) chat.innerHTML+='<div class="msg">Erreur: '+d.error.message+'</div>';
+else chat.innerHTML+='<div class="msg">'+d.candidates[0].content.parts[0].text+'</div>';
+}catch(e){document.getElementById('load').remove();chat.innerHTML+='<div class="msg">Erreur de connexion.</div>';}
+chat.scrollTop=chat.scrollHeight;
+}
+async function quiz(){
+let key=document.getElementById('key').value.trim();
+if(!key) return alert('Colle ta cle Gemini d’abord');
+document.getElementById('q').value='Fais-moi un quiz de 5 questions avec reponses sur '+document.getElementById('matiere').value+' niveau '+document.getElementById('niveau').value;
+envoyer();
+}
+</script>
+</body>
+</html>
