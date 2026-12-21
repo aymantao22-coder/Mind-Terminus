@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -20,7 +19,7 @@ button{width:100%;padding:14px;background:#38bdf8;border:none;border-radius:10px
 <body>
 <header><h1>🧠 MIND TERMINUS</h1><p>Repond a toutes les questions - Tous les niveaux</p></header>
 <div class="box">
-<input id="key" type="password" placeholder="Colle ta cle Gemini ici (AIza...HMfA)">
+<input id="key" type="password" placeholder="Colle ta cle Gemini ici (AIza...)" oninput="localStorage.setItem('mindkey',this.value)">
 <select id="niveau"><option>Primaire</option><option>College</option><option>Lycee</option><option>Universite</option></select>
 <select id="matiere"><option>Toutes matieres</option><option>Maths</option><option>Physique-Chimie</option><option>SVT</option><option>Francais</option><option>Anglais</option><option>Histoire-Geo</option><option>Philosophie</option></select>
 <div id="chat"><div class="msg">Bonjour ! Je suis MIND TERMINUS. Pose-moi n'importe quelle question.</div></div>
@@ -29,6 +28,7 @@ button{width:100%;padding:14px;background:#38bdf8;border:none;border-radius:10px
 <button onclick="quiz()" style="background:#22c55e;margin-top:8px">FAIRE UN QUIZ</button>
 </div>
 <script>
+document.getElementById('key').value = localStorage.getItem('mindkey') || '';
 async function envoyer(){
 let key=document.getElementById('key').value.trim();
 let q=document.getElementById('q').value.trim();
