@@ -43,8 +43,10 @@ let chat=document.getElementById('chat');
 if(!q) return;
 chat.innerHTML += "<p><b>Vous:</b> "+q+"</p>";
 input.value="";
-if(rep[qlow]){
-chat.innerHTML += "<p><b>MIND:</b> "+rep[qlow]+"</p>";
+  let r=null;
+for(let k in rep){ if(qlow.includes(k)){ r=rep[k]; break; } }
+if(r){
+chat.innerHTML += "<p><b>MIND:</b> "+r+"</p>";
 return;
 }
 let key=document.getElementById('key').value.trim();
