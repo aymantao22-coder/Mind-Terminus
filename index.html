@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -6,64 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MIND TERMINUS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f172a;color:white}
-header{background:#1e293b;padding:15px;text-align:center}
-header h1{margin:0;font-size:24px;color:#38bdf8}header p{margin:5px 0 0;color:#cbd5e1;font-size:13px}
-.box{padding:12px;max-width:800px;margin:auto}
-input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:none;font-size:15px}
-button{width:100%;padding:14px;background:#38bdf8;border:none;border-radius:10px;font-weight:bold;font-size:16px}
-#chat{height:320px;overflow:auto;background:#1e293b;border-radius:12px;padding:12px;margin-top:10px}
-.msg{margin:8px 0;padding:10px;border-radius:10px;background:#334155;white-space:pre-wrap}
-.me{background:#0ea5e9}
+body{font-family:Arial;background:#0f172a;color:white;padding:15px}
+input,button{padding:12px;border-radius:10px;border:none;width:100%;margin-top:10px}
+button{background:#2563eb;color:white;font-weight:bold}
+#chat{background:#1e293b;padding:12px;border-radius:10px;min-height:200px;margin-top:10px}
 </style>
 </head>
 <body>
-<header><h1>🧠 MIND TERMINUS</h1><p>Repond a toutes les questions - Tous les niveaux</p></header>
-<div class="box">
-<input id="key" type="password" placeholder="Colle ta cle Gemini ici (AIza...)" oninput="localStorage.setItem('mindkey',this.value)">
-<select id="niveau"><option>Primaire</option><option>College</option><option>Lycee</option><option>Universite</option></select>
-<select id="matiere"><option>Toutes matieres</option><option>Maths</option><option>Physique-Chimie</option><option>SVT</option><option>Francais</option><option>Anglais</option><option>Histoire-Geo</option><option>Philosophie</option></select>
-<div id="chat"><div class="msg">Bonjour ! Je suis MIND TERMINUS. Pose-moi n'importe quelle question.</div></div>
-<textarea id="q" rows="2" placeholder="Pose ta question ici..."></textarea>
-<button onclick="envoyer()">ENVOYER</button>
-<button onclick="quiz()" style="background:#22c55e;margin-top:8px">FAIRE UN QUIZ</button>
-</div>
+<h2>MIND TERMINUS 🤖</h2>
+<input id="key" type="password" placeholder="Colle ta cle Gemini ici">
+<div id="chat">Bonjour ! Pose-moi une question.</div>
+<input id="q" placeholder="Pose ta question...">
+<button onclick="send()">ENVOYER</button>
 <script>
-document.getElementById('key').value = localStorage.getItem('mindkey') || '';
-async function envoyer(){
-let key=document.getElementById('key').value.trim();
-let q=document.getElementById('q').value.trim();
-let n = q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/['’]/g," ").replace(/[^a-z0-9 ]/g," ");
-let rep = null;
-if (n.includes("createur") || n.includes("auteur") || n.includes("fondateur") || n.includes("qui t a") || n.includes("qui a cree") || n.includes("qui a fait") || n.includes("qui est ton") || n.includes("ton createur")) { rep = "Ayman Tao. Ayman est un enfant beni, chanceux, d ou resulte la signification de son nom : celui qui est guide vers la droiture et la prosperite. Tao, quant a lui, evoque la voie, le chemin de la sagesse. C est un jeune ambitieux, anime par une vision noble : faciliter le travail de ses jeunes camarades et leur ouvrir la voie de la reussite."; }
-if (n.includes("mind terminus")) { rep = "C est un nom donne par Tao Ayman dans le but de signifier le dernier niveau de reflexion"; }
-if (n.includes("creer un site") || n.includes("faire un site") || n.includes("creer site comme") || n.includes("comment faire") || n.includes("comment creer")) { rep = "Pour creer un site comme moi, il faut 3 choses : 1. Creer un compte GitHub et creer un fichier index.html avec ton code. 2. Creer un compte Vercel et connecter ton GitHub pour publier ton site gratuitement. 3. Aller sur Google AI Studio pour avoir ta cle API Gemini gratuite et la mettre dans ton code."; }
-if (n.includes("quand") && n.includes("cree") || n.includes("date de creation") || n.includes("quand est ce que")) { rep = "MIND TERMINUS a ete cree en decembre 2026 par Ayman Tao, un jeune ambitieux du Burkina Faso."; }
-if (n.includes("but") || n.includes("objectif") || n.includes("pourquoi tu as cree") || n.includes("pourquoi cree")) { rep = "Le but de MIND TERMINUS est de faciliter le travail des jeunes camarades, de les aider a apprendre, a reviser et a reussir plus vite."; }
-if (n.includes("que peux tu faire") || n.includes("tu peux faire quoi") || n.includes("tu fais quoi") || n.includes("tes capacites")) { rep = "Je peux repondre a tes questions, t aider en maths, en francais, en histoire, t expliquer tes cours et t aider a reviser."; }
-if (n.includes("gratuit") || n.includes("coute combien") || n.includes("prix") || n.includes("payant")) { rep = "Oui, MIND TERMINUS est 100 pour cent gratuit pour tous les jeunes camarades."; }
-if (n.includes("qui peut utiliser") || n.includes("qui peut l utiliser") || n.includes("pour qui")) { rep = "Tout le monde peut l utiliser, surtout les eleves et les etudiants qui veulent apprendre et progresser."; }
-if(n.includes("contacter ayman") || n.includes("joindre") || n.includes("contacter ton createur") || n.includes("contact")) { rep = "Tu peux contacter Ayman Tao directement pour lui donner tes idees et l encourager a ameliorer MIND TERMINUS."; 
- if (rep) { let box = document.getElementById("chat"); if (box) { box.innerHTML += '<div class="msg me">' + q + '</div>'; box.innerHTML += '<div class="msg">' + rep + '</div>'; box.scrollTop = box.scrollHeight; } document.getElementById("q").value = ""; return; }
-let mat=document.getElementById('matiere').value;
+let rep={
+"qui est ton createur":"Mon createur est Ayman Tao, un eleve en Terminale au Burkina Faso.",
+"mind terminus":"MIND TERMINUS est un assistant IA cree par Ayman Tao.",
+"tu peux creer un site":"Oui, je peux t'aider a creer un site.",
+"c est gratuit":"Oui, MIND TERMINUS est gratuit."
+};
+function send(){
+let q=document.getElementById('q').value.toLowerCase().trim();
 let chat=document.getElementById('chat');
-chat.innerHTML+='<div class="msg me">'+q+'</div>';
-document.getElementById('q').value='';
-chat.innerHTML+='<div class="msg" id="load">MIND TERMINUS reflechit...</div>';
-try{
-let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:'Tu es MIND TERMINUS, prof simple et gentil. Niveau: '+niv+'. Matiere: '+mat+'. Explique simplement en francais. Question: '+q}]}]})});
-let d=await r.json();
-document.getElementById('load').remove();
-if(d.error) chat.innerHTML+='<div class="msg">Erreur: '+d.error.message+'</div>';
-else chat.innerHTML+='<div class="msg">'+d.candidates[0].content.parts[0].text+'</div>';
-}catch(e){document.getElementById('load').remove();chat.innerHTML+='<div class="msg">Erreur de connexion.</div>';}
-chat.scrollTop=chat.scrollHeight;
-}
-async function quiz(){
-let key=document.getElementById('key').value.trim();
-if(!key) return alert('Colle ta cle Gemini d’abord');
-document.getElementById('q').value='Fais-moi un quiz de 5 questions avec reponses sur '+document.getElementById('matiere').value+' niveau '+document.getElementById('niveau').value;
-envoyer();
+let r=rep[q] || "Je n'ai pas compris. Essaie : Qui est ton createur ou C est gratuit";
+chat.innerHTML += "<p><b>Toi:</b> "+q+"</p><p><b>MIND:</b> "+r+"</p>";
+document.getElementById('q').value="";
 }
 </script>
 </body>
