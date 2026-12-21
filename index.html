@@ -34,7 +34,10 @@ async function envoyer(){
 let key=document.getElementById('key').value.trim();
 let q=document.getElementById('q').value.trim();
 if(!key) return alert('Colle ta cle Gemini d’abord');
-if(!q) return;
+if(!q) return; 
+  if (q.toLowerCase().includes("qui t'a créé") || q.toLowerCase().includes("ton créateur")) { q = "Réponds exactement avec ces 2 mots : Ayman Tao"; }
+if (q.toLowerCase().includes("mind terminus")) { q = "Réponds exactement avec cette phrase : C'est un nom donné par Tao Ayman dans le but de signifier le dernier niveau de réflexion"; }
+if (q.toLowerCase().includes("comment créer") || q.toLowerCase().includes("créer un site")) { q = "Réponds exactement avec cette phrase : Pour créer un site comme moi, il faut 3 choses : 1. Créer un compte GitHub et créer un fichier index.html avec ton code. 2. Créer un compte Vercel et connecter ton GitHub pour publier ton site gratuitement. 3. Aller sur Google AI Studio pour avoir ta clé API Gemini gratuite et la mettre dans ton code."; }
 let niv=document.getElementById('niveau').value;
 let mat=document.getElementById('matiere').value;
 let chat=document.getElementById('chat');
